@@ -141,6 +141,45 @@ test('maps every game in the new onboarding list to both marketplaces', () => {
   }
 });
 
+test('maps the newly requested account games to both marketplaces', () => {
+  const expected: Record<string, [number, string]> = {
+    'uma-musume-pretty-derby': [3624, '151'],
+    'tower-of-fantasy': [912, '119'],
+    'throne-and-liberty': [1430, '171'],
+    'seven-deadly-sins-origin': [4122, '390'],
+    'seven-deadly-sins-grand-cross': [1150, '186'],
+    'the-finals': [2028, '168'],
+    'summoners-war-sky-arena': [409, '29'],
+    steam: [89, '42'],
+    'star-citizen': [457, '141'],
+    'seven-knights-rebirth': [4715, '286'],
+    'sea-of-thieves': [322, '82'],
+    'rocket-league': [178, '1'],
+    'rise-of-kingdoms': [593, '94'],
+    'raid-shadow-legends': [566, '73'],
+    'pokemon-tcg-pocket': [2934, '226'],
+    'pokemon-go': [75, '57'],
+    playstation: [934, '104'],
+    'path-of-exile-2': [2651, '220'],
+    'overwatch-2': [139, '27'],
+    'neverness-to-everness': [3596, '400'],
+    'mortal-kombat-mobile': [1293, '423'],
+    'mo-co': [3194, '241'],
+    minecraft: [221, '61'],
+    'marvel-contest-of-champions': [4572, '331'],
+    'lords-mobile': [398, '74'],
+  };
+  for (const [gameId, [funpayId, eldoradoId]] of Object.entries(expected)) {
+    assert.equal(FUNPAY_CATEGORIES[gameId]?.lotId, funpayId);
+    assert.equal(ELDORADO_ACCOUNT_GAMES[gameId]?.gameId, eldoradoId);
+    assert.ok(ELDORADO_ACCOUNT_GAMES[gameId]?.seoAlias);
+  }
+  assert.equal(FUNPAY_CATEGORIES['project-sekai'], undefined);
+  assert.equal(ELDORADO_ACCOUNT_GAMES['pubg-pc'], undefined);
+  assert.equal(ELDORADO_ACCOUNT_GAMES['project-sekai']?.gameId, '185');
+  assert.equal(FUNPAY_CATEGORIES['pubg-pc']?.lotId, 215);
+});
+
 test('uses the current PUBG Mobile account URL alias', () => {
   assert.equal(
     ELDORADO_ACCOUNT_GAMES['pubg-mobile']?.seoAlias,

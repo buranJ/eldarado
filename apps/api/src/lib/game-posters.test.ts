@@ -16,4 +16,9 @@ test('each fallback poster is present and cannot be requested for an unknown gam
   }
   assert.equal(gamePosterPath('../not-a-game'), null);
   assert.equal(hasGamePoster('where-winds-meet'), false);
+  assert.equal(hasGamePoster('path-of-exile-2'), true);
+  assert.equal(gamePosterPath('path-of-exile-2'), gamePosterPath('steam'));
+  const generic = await readFile(gamePosterPath('path-of-exile-2')!);
+  assert.ok(generic.length > 10_000);
+  assert.deepEqual([...generic.subarray(0, 2)], [0xff, 0xd8]);
 });

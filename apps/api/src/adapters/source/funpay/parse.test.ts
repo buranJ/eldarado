@@ -164,3 +164,20 @@ test('keeps ARC Raiders sales but excludes rentals, and reads new-game region', 
   assert.equal(zenless.gameData.platform, 'pc');
   assert.doesNotMatch(String(zenless.gameData.titleEn), /\p{Script=Cyrillic}/u);
 });
+
+test('resolves Tower of Fantasy server region and excludes Path of Exile 2 rentals', () => {
+  const [tower] = parseCategory(
+    '<select><option value="7672">(EU) Astora</option></select>' +
+    categoryOffer('data-f-region="7672"', 'Tower of Fantasy account'),
+    'tower-of-fantasy',
+  );
+  assert.equal(tower.gameData.region, '(EU) Astora');
+  assert.equal(parseCategory(
+    categoryOffer('', 'Аренда аккаунта на 12 часов'),
+    'path-of-exile-2',
+  ).length, 0);
+  assert.equal(parseCategory(
+    categoryOffer('', 'Path of Exile 2 account with 5 characters'),
+    'path-of-exile-2',
+  ).length, 1);
+});

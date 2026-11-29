@@ -50,4 +50,8 @@ test('applies new-game price, region and platform rules without guessing missing
   assert.equal(prefilter(pc, 'warframe').passed, true);
   assert.equal(prefilter({ ...offer(2, 5), gameData: { platform: 'pc' } }, 'warframe').passed, true);
   assert.match(prefilter(offer(5, 1), 'warframe').reasons.join(' '), /PC/);
+
+  const tower = { ...offer(5, 1), gameData: { region: '(EU) Astora' } };
+  assert.equal(prefilter(tower, 'tower-of-fantasy').passed, true);
+  assert.match(prefilter({ ...offer(5, 1), gameData: { region: '(AP) Adventure' } }, 'tower-of-fantasy').reasons.join(' '), /Европа/);
 });

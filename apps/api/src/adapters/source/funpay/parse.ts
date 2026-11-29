@@ -285,6 +285,12 @@ export const parseCategory = (html: string, gameId?: string): RawOffer[] => {
         : undefined),
     };
 
+    // Tower of Fantasy exposes server IDs in data-f-region. Resolve the visible
+    // server label so the EU filter and Eldorado's region matching use its meaning.
+    if (gameId === 'tower-of-fantasy' && /^\d+$/.test(attrs.region ?? '')) {
+      attrs.region = $(`option[value="${attrs.region}"]`).first().text().trim() || attrs.region;
+    }
+
     if (
       ['rust', 'league-of-legends', 'mobile-legends', 'arc-raiders'].includes(gameId ?? '') &&
       attrs.type &&
@@ -292,6 +298,7 @@ export const parseCategory = (html: string, gameId?: string): RawOffer[] => {
     ) return;
 
     const rawTitle = node.find('.tc-desc-text').first().text().trim();
+    if (gameId === 'path-of-exile-2' && /(?:^|[\s,|])(?:аренда|прокат|rental)(?=$|[\s,|])/iu.test(rawTitle)) return;
     const priceText = node.find('.tc-price').first().text().trim();
     const price = parsePrice(priceText);
     if (!price) return;

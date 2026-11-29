@@ -334,7 +334,11 @@ export function SettingsPage() {
                   <div className="min-w-0 flex-1">
                     <p className="text-[12.5px] font-medium text-ink">{game.name}</p>
                     <p className="text-[11.5px] text-ink-4">
-                      {game.collectionEnabled ? 'Сбор объявлений включён' : 'Управление объявлениями Eldorado'}
+                      {game.collectionEnabled
+                        ? game.eldoradoGameId
+                          ? 'Сбор FunPay · публикация Eldorado'
+                          : 'Сбор FunPay · без категории Eldorado'
+                        : 'Категория Eldorado · нет категории аккаунтов FunPay'}
                     </p>
                   </div>
                   <Badge tone="pos" dot>Доступна</Badge>
