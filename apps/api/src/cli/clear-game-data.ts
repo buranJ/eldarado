@@ -75,7 +75,7 @@ const main = async (): Promise<void> => {
       jobs: jobs.count,
       translations: translations.count,
     };
-  }, { maxWait: 10_000, timeout: 120_000 });
+  }, { maxWait: 10_000, timeout: 300_000 });
   const orphanPhotos = await removeOrphanPhotos();
   console.log(JSON.stringify({ ...result, orphanPhotosRemoved: orphanPhotos }));
 };
