@@ -58,7 +58,7 @@ const ADDITIONAL_GAMES = [
 ] as const;
 
 /** Games available in the workspace selector. */
-export const GAMES: AppGame[] = [
+const GAMES_IN_CONFIG_ORDER: AppGame[] = [
   {
     id: 'clash-royale',
     name: 'Clash Royale',
@@ -258,7 +258,13 @@ export const GAMES: AppGame[] = [
   })),
 ];
 
+export const GAMES: AppGame[] = GAMES_IN_CONFIG_ORDER.sort((left, right) =>
+  left.name.localeCompare(right.name, 'en', { numeric: true, sensitivity: 'base' }),
+);
+
 export const DEFAULT_GAME_ID: GameId = 'clash-royale';
 
 export const getGame = (id: GameId): AppGame =>
-  GAMES.find((game) => game.id === id) ?? GAMES[0];
+  GAMES.find((game) => game.id === id) ??
+  GAMES.find((game) => game.id === DEFAULT_GAME_ID) ??
+  GAMES[0];
