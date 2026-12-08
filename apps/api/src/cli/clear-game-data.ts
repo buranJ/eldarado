@@ -27,7 +27,7 @@ const main = async (): Promise<void> => {
       prisma.marketplaceListing.count({ where: { marketplace: 'eldorado', status: 'published' } }),
       prisma.inventoryItem.count({ where: { status: 'sold' } }),
       prisma.inventoryItem.count({
-        where: { status: { not: 'sold' }, listings: { none: { status: 'published' } } },
+        where: { status: { not: 'sold' }, listings: { none: { status: { in: ['published', 'sold'] } } } },
       }),
       prisma.listing.count(),
       prisma.eldoradoSaleSnapshot.count(),
@@ -47,11 +47,11 @@ const main = async (): Promise<void> => {
     throw new Error('Отключите автосбор и дождитесь завершения всех заданий');
   }
 
-  // Keep sold items and anything still published remotely. Their source rows
-  // carry the purchase cost used by the sales page and the live offer link.
+  // Keep sold items, sold offer records and anything still published remotely.
+  // Their source rows carry the purchase cost used by sales and live offer links.
   const result = await prisma.$transaction(async (tx) => {
     const inventory = await tx.inventoryItem.deleteMany({
-      where: { status: { not: 'sold' }, listings: { none: { status: 'published' } } },
+      where: { status: { not: 'sold' }, listings: { none: { status: { in: ['published', 'sold'] } } } },
     });
     const removable = await tx.listing.findMany({
       where: { inventories: { none: {} } },
