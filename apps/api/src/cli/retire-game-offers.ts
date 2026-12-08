@@ -5,8 +5,13 @@ import { EldoradoApiError, type EldoradoClient } from '../adapters/destination/e
 const apply = process.argv.includes('--apply');
 const limitArgument = process.argv.find((argument) => argument.startsWith('--limit='));
 const limit = limitArgument ? Number(limitArgument.slice('--limit='.length)) : Number.POSITIVE_INFINITY;
+const delayArgument = process.argv.find((argument) => argument.startsWith('--delay-ms='));
+const delayMs = delayArgument ? Number(delayArgument.slice('--delay-ms='.length)) : 1_000;
 if (!(limit > 0) || (!Number.isInteger(limit) && limit !== Number.POSITIVE_INFINITY)) {
   throw new Error('--limit must be a positive integer');
+}
+if (!Number.isInteger(delayMs) || delayMs < 500 || delayMs > 10_000) {
+  throw new Error('--delay-ms must be between 500 and 10000');
 }
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
@@ -116,7 +121,7 @@ const main = async (): Promise<void> => {
     if ((deleted + missing) % 25 === 0) {
       console.log(JSON.stringify({ deleted, alreadyMissing: missing, protectedOrChanged: skipped, errors }));
     }
-    await sleep(1_000);
+    await sleep(delayMs);
   }
   console.log(JSON.stringify({ finished: true, deleted, alreadyMissing: missing, protectedOrChanged: skipped, errors }));
 };
